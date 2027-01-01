@@ -1,7 +1,7 @@
 {
   "name": "dsh-font-studio",
   "version": "1.2.0",
-  "description": "DeepSeek Harness 字体工坊：实时调整界面、正文、标题、代码与终端字体及字号。",
+  "description": "DeepSeek Harness 字体工坊：实时调整界面、正文、标题、代码与终端字体及字号。由 DeepSeek 协助编写和上传，欢迎反馈与纠正；界面配色随当前主题变化。",
   "license": "MIT",
   "author": "East-Lingyi",
   "repository": {
