@@ -136,6 +136,37 @@
     });
   });
 
+  const FONT_RECIPES = [
+    {
+      id: 'cinnabar',
+      name: '朱砂批注',
+      desc: '楷体小题、仿宋正文，像在朱丝栏里校书。',
+      fonts: { ui: 'DengXian', prose: 'FangSong', heading: 'KaiTi', code: 'Consolas', terminal: 'Consolas' },
+      sizes: { text: 15, code: 11, terminal: 13 }
+    },
+    {
+      id: 'broadsheet',
+      name: '铅字晨报',
+      desc: '黑体压题、宋体排正文，版式利落有书卷气。',
+      fonts: { ui: 'Microsoft YaHei UI', prose: 'SimSun', heading: 'SimHei', code: 'Consolas', terminal: 'Consolas' },
+      sizes: { text: 14, code: 11, terminal: 13 }
+    },
+    {
+      id: 'manuscript',
+      name: '手账随笔',
+      desc: '正文与标题都用楷体，像把对话写进随身手账。',
+      fonts: { ui: 'Microsoft YaHei UI', prose: 'KaiTi', heading: 'KaiTi', code: 'Consolas', terminal: 'Consolas' },
+      sizes: { text: 15, code: 11, terminal: 13 }
+    },
+    {
+      id: 'clear',
+      name: '清朗宽读',
+      desc: '一路无衬线，字号放宽一点，久看也轻松。',
+      fonts: { ui: 'Microsoft YaHei UI', prose: 'Microsoft YaHei', heading: 'Microsoft YaHei UI', code: 'Consolas', terminal: 'Consolas' },
+      sizes: { text: 16, code: 12, terminal: 14 }
+    }
+  ];
+
   const SIZE_ROLES = [
     { id: 'text', label: '正文', hint: '对话与输入框', min: 10, max: 22, defaultValue: 14 },
     { id: 'code', label: '代码', hint: '行内与代码块', min: 10, max: 16, defaultValue: 11 },
@@ -401,11 +432,13 @@
   --dfs-faint: var(--dsw-alias-label-tertiary, #8d96ad);
   --dfs-border: var(--dsw-alias-border-l1, rgba(255, 255, 255, 0.11));
   --dfs-border-strong: var(--dsw-alias-border-l2, rgba(255, 255, 255, 0.2));
-  --dfs-accent: var(--dsw-alias-brand-primary, #6a9bff);
-  --dfs-on-accent: var(--dsw-alias-label-on-color, #ffffff);
+  --dfs-accent: #cf6a4d;
+  --dfs-accent-strong: #a33d27;
+  --dfs-seal: #b5462f;
+  --dfs-on-accent: #fff7ef;
   --dfs-hover: var(--dsw-alias-interactive-bg-hover, rgba(255, 255, 255, 0.07));
   --dfs-active: var(--dsw-alias-interactive-bg-active, rgba(255, 255, 255, 0.12));
-  --dfs-accent-soft: color-mix(in srgb, var(--dfs-accent) 15%, transparent);
+  --dfs-accent-soft: color-mix(in srgb, var(--dfs-accent) 14%, transparent);
   --dfs-shadow: 0 24px 64px rgba(0, 0, 0, 0.42), 0 2px 10px rgba(0, 0, 0, 0.2);
   font-family: var(--dsw-font-family, "Microsoft YaHei UI", "Microsoft YaHei", "PingFang SC", system-ui, sans-serif);
 }
@@ -521,11 +554,21 @@
   min-width: 0;
 }
 .dfs-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
   font-size: 10px;
   font-weight: 700;
   line-height: 1.4;
   letter-spacing: 0.24em;
   color: var(--dfs-accent);
+}
+.dfs-eyebrow::before {
+  content: "";
+  width: 18px;
+  height: 2px;
+  border-radius: 999px;
+  background: var(--dfs-accent);
 }
 .dfs-title {
   margin: 5px 0 0;
@@ -592,25 +635,24 @@
   margin: 10px 0 0;
   padding: 15px 17px 15px;
   overflow: hidden;
-  border: 1px solid var(--dfs-border);
+  border: 1px solid color-mix(in srgb, var(--dfs-accent) 26%, var(--dfs-border));
   border-radius: 16px;
   background-color: var(--dfs-surface);
   background-image: linear-gradient(
     135deg,
-    color-mix(in srgb, var(--dfs-accent) 18%, transparent),
-    transparent 62%
+    color-mix(in srgb, var(--dfs-accent) 13%, transparent),
+    transparent 58%
   );
 }
 .dfs-specimen::after {
-  content: "Aa";
+  content: "字";
   position: absolute;
-  right: 12px;
-  top: -10px;
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: 82px;
-  font-weight: 700;
+  right: 16px;
+  top: -8px;
+  font-family: "KaiTi", "STKaiti", "SimSun", serif;
+  font-size: 98px;
+  font-weight: 400;
   line-height: 1;
-  letter-spacing: -0.05em;
   color: var(--dfs-accent);
   opacity: 0.07;
   pointer-events: none;
@@ -619,6 +661,7 @@
 .dfs-specimen-kicker {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 8px;
   font-size: 10.5px;
   font-weight: 650;
@@ -639,6 +682,22 @@
   font-weight: 600;
   letter-spacing: 0.16em;
   color: var(--dfs-faint);
+}
+.dfs-specimen-trial {
+  margin-left: auto;
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  padding: 3px 8px;
+  border: 1px solid color-mix(in srgb, var(--dfs-accent) 34%, transparent);
+  border-radius: 999px;
+  background: var(--dfs-accent-soft);
+  color: var(--dfs-accent);
+  font-size: 10.5px;
+  font-weight: 650;
+  letter-spacing: 0.02em;
 }
 .dfs-specimen-title {
   position: relative;
@@ -675,6 +734,37 @@
   line-height: 1.6;
   overflow-wrap: anywhere;
 }
+.dfs-specimen-meta {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+  margin-top: 9px;
+}
+.dfs-specimen-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  max-width: 100%;
+  padding: 4px 9px;
+  border: 1px solid var(--dfs-border);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--dfs-surface) 62%, transparent);
+  color: var(--dfs-muted);
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.dfs-specimen-chip-label {
+  flex: 0 0 auto;
+  font-family: var(--dsw-font-family, "Microsoft YaHei UI", "Microsoft YaHei", sans-serif) !important;
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--dfs-faint);
+}
 .dfs-section-label {
   display: flex;
   align-items: center;
@@ -691,6 +781,15 @@
   flex: 1;
   height: 1px;
   background: var(--dfs-border);
+}
+.dfs-section-hint {
+  margin-left: auto;
+  font-size: 10.5px;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0;
+  color: var(--dfs-faint);
+  white-space: nowrap;
 }
 .dfs-roles {
   display: flex;
@@ -974,6 +1073,75 @@
   overflow-wrap: anywhere;
   user-select: text;
 }
+.dfs-sample.is-trial {
+  color: var(--dfs-text);
+}
+.dfs-recipes {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+.dfs-recipe {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  min-width: 0;
+  padding: 10px 12px 11px;
+  border: 1px solid var(--dfs-border);
+  border-radius: 13px;
+  background: var(--dfs-surface);
+  color: var(--dfs-text);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.16s ease, background-color 0.16s ease, box-shadow 0.16s ease;
+}
+.dfs-recipe:hover {
+  border-color: color-mix(in srgb, var(--dfs-accent) 62%, var(--dfs-border));
+  background: color-mix(in srgb, var(--dfs-accent) 8%, var(--dfs-surface));
+}
+.dfs-recipe:focus-visible {
+  outline: none;
+  border-color: var(--dfs-accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--dfs-accent) 22%, transparent);
+}
+.dfs-recipe:active {
+  background: color-mix(in srgb, var(--dfs-accent) 13%, var(--dfs-surface));
+}
+.dfs-recipe-name {
+  font-size: 13px;
+  font-weight: 650;
+  line-height: 1.4;
+  color: var(--dfs-text);
+}
+.dfs-recipe-glyphs {
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+  min-width: 0;
+  max-width: 100%;
+  margin-top: 1px;
+  line-height: 1.3;
+  color: var(--dfs-text);
+  white-space: nowrap;
+  overflow: hidden;
+}
+.dfs-recipe-glyphs span:first-child {
+  font-size: 18px;
+  font-weight: 650;
+}
+.dfs-recipe-glyphs span:last-child {
+  font-size: 11.5px;
+  color: var(--dfs-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.dfs-recipe-desc {
+  font-size: 10.5px;
+  line-height: 1.55;
+  color: var(--dfs-muted);
+  overflow-wrap: anywhere;
+}
 .dfs-sizes {
   display: flex;
   flex-direction: column;
@@ -1057,7 +1225,7 @@
   background: transparent;
 }
 .dfs-range:focus-visible {
-  outline: 2px solid var(--dfs-accent, #8bb8ff);
+  outline: 2px solid var(--dfs-accent, #cf6a4d);
   outline-offset: 2px;
 }
 .dfs-size-value {
@@ -1140,9 +1308,9 @@
   background: var(--dfs-active);
 }
 .dfs-btn-primary {
-  border: 1px solid #2563eb;
-  background: #2563eb;
-  color: #ffffff;
+  border: 1px solid var(--dfs-accent-strong);
+  background: var(--dfs-accent-strong);
+  color: var(--dfs-on-accent);
 }
 .dfs-btn-primary:hover {
   filter: brightness(1.07);
@@ -1181,6 +1349,7 @@
   .dfs-toggle,
   .dfs-close,
   .dfs-role,
+  .dfs-recipe,
   .dfs-select,
   .dfs-select-chevron,
   .dfs-option,
@@ -1199,10 +1368,13 @@
   --dfs-faint: var(--dsw-alias-label-tertiary, #8d96ad);
   --dfs-border: var(--dsw-alias-border-l1, rgba(255, 255, 255, 0.11));
   --dfs-border-strong: var(--dsw-alias-border-l2, rgba(255, 255, 255, 0.2));
-  --dfs-accent: var(--dsw-alias-brand-primary, #6a9bff);
+  --dfs-accent: #cf6a4d;
+  --dfs-accent-strong: #a33d27;
+  --dfs-seal: #b5462f;
+  --dfs-on-accent: #fff7ef;
   --dfs-hover: var(--dsw-alias-interactive-bg-hover, rgba(255, 255, 255, 0.07));
   --dfs-active: var(--dsw-alias-interactive-bg-active, rgba(255, 255, 255, 0.12));
-  --dfs-accent-soft: color-mix(in srgb, var(--dfs-accent) 15%, transparent);
+  --dfs-accent-soft: color-mix(in srgb, var(--dfs-accent) 14%, transparent);
   position: relative;
   display: flex;
   flex: 1 1 auto;
@@ -1299,6 +1471,22 @@
   }
   .dfs-page .dfs-foot {
     padding: 12px 18px 16px;
+  }
+  .dfs-section-hint {
+    display: none;
+  }
+  .dfs-recipes {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 1000px) {
+  .dfs-recipes {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 420px) {
+  .dfs-recipes {
+    grid-template-columns: 1fr;
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -1418,36 +1606,53 @@
                 width: edge,
                 height: edge,
                 viewBox: '0 0 24 24',
-                fill: 'none',
                 'aria-hidden': true,
                 focusable: 'false'
               },
-              h('path', {
-                d: 'M3.4 18.8 8.15 5.6h1.45l4.75 13.2',
-                stroke: 'currentColor',
-                strokeWidth: 1.8,
-                strokeLinecap: 'round',
-                strokeLinejoin: 'round'
+              h('rect', {
+                x: 1.4,
+                y: 1.4,
+                width: 21.2,
+                height: 21.2,
+                rx: 5.6,
+                fill: '#F4E7D0',
+                stroke: '#CDB68F',
+                strokeWidth: 1
               }),
-              h('path', {
-                d: 'M5.35 14.35h6.95',
-                stroke: 'currentColor',
-                strokeWidth: 1.8,
-                strokeLinecap: 'round'
+              h('rect', {
+                x: 4.9,
+                y: 4.4,
+                width: 14.2,
+                height: 15.2,
+                rx: 3.1,
+                fill: '#B8482F',
+                stroke: '#882D1D',
+                strokeWidth: 0.6
               }),
-              h('circle', {
-                cx: 16.7,
-                cy: 15.55,
-                r: 3.05,
-                stroke: 'currentColor',
-                strokeWidth: 1.8
+              h('rect', {
+                x: 5.8,
+                y: 5.3,
+                width: 12.4,
+                height: 13.4,
+                rx: 2.3,
+                fill: 'none',
+                stroke: '#FFF0D4',
+                strokeOpacity: 0.45,
+                strokeWidth: 0.5
               }),
-              h('path', {
-                d: 'M19.75 12.45v6.35',
-                stroke: 'currentColor',
-                strokeWidth: 1.8,
-                strokeLinecap: 'round'
-              })
+              h(
+                'text',
+                {
+                  x: 12,
+                  y: 16.4,
+                  textAnchor: 'middle',
+                  fontFamily: 'KaiTi, STKaiti, SimSun, serif',
+                  fontSize: 11.6,
+                  fontWeight: 600,
+                  fill: '#FFF4DD'
+                },
+                '字'
+              )
             );
           }
 
@@ -1471,6 +1676,7 @@
             });
             const [notice, setNotice] = useState('');
             const [pickerOpen, setPickerOpen] = useState(null);
+            const [trialFont, setTrialFont] = useState(null);
 
             const timersRef = useRef({});
             const pickerButtonRefs = useRef({});
@@ -1484,6 +1690,7 @@
 
             const leavePage = useCallback(() => {
               setPickerOpen(null);
+              setTrialFont(null);
               ctx.layout.selectPanel(null);
             }, []);
 
@@ -1506,6 +1713,7 @@
                 event.stopPropagation();
                 const role = pickerOpen;
                 setPickerOpen(null);
+                setTrialFont(null);
                 window.requestAnimationFrame(() => {
                   const button = pickerButtonRefs.current[role];
                   if (button) button.focus({ preventScroll: true });
@@ -1523,6 +1731,7 @@
                 if (target.closest('[data-dfs-picker="' + pickerOpen + '"]')) return;
                 if (target.closest('[data-dfs-picker-trigger="' + pickerOpen + '"]')) return;
                 setPickerOpen(null);
+                setTrialFont(null);
               };
               document.addEventListener('pointerdown', handlePointerDown, true);
               return () => document.removeEventListener('pointerdown', handlePointerDown, true);
@@ -1540,6 +1749,14 @@
               selected.scrollIntoView({ block: 'nearest', inline: 'nearest' });
               return undefined;
             }, [pickerOpen]);
+
+            const previewCandidate = (role, font) => {
+              if (!font || !FONT_BY_KEY.has(font.key)) {
+                setTrialFont(null);
+                return;
+              }
+              setTrialFont({ role, key: font.key, label: font.label, stack: font.stack });
+            };
 
             const updateFont = (role, rawValue, options) => {
               const value = typeof rawValue === 'string' ? rawValue.slice(0, 160) : '';
@@ -1573,10 +1790,12 @@
             };
 
             const togglePicker = (role) => {
+              setTrialFont(null);
               setPickerOpen((current) => (current === role ? null : role));
             };
 
             const chooseOption = (role, value) => {
+              setTrialFont(null);
               handleFontSelect(role, value);
               setPickerOpen(null);
               if (value === '__custom__') {
@@ -1595,6 +1814,7 @@
             };
 
             const resetRole = (role) => {
+              setTrialFont(null);
               setPickerOpen(null);
               setCustomOpen((previous) => Object.assign({}, previous, { [role]: false }));
               updateFont(role, '');
@@ -1602,6 +1822,7 @@
 
             const resetAll = () => {
               clearTimers();
+              setTrialFont(null);
               setPickerOpen(null);
               writeFonts(Object.assign({}, EMPTY_FONTS));
               setCustomOpen(Object.assign({}, EMPTY_CUSTOM_OPEN));
@@ -1623,6 +1844,37 @@
                 }
               });
               setNotice('已恢复默认字体与字号');
+            };
+
+            const applyRecipe = (recipe) => {
+              if (!recipe) return;
+              clearTimers();
+              setTrialFont(null);
+              setPickerOpen(null);
+              setCustomOpen(Object.assign({}, EMPTY_CUSTOM_OPEN));
+              const nextFonts = {};
+              ROLE_IDS.forEach((role) => {
+                const key = recipe.fonts && recipe.fonts[role];
+                nextFonts[role] = key && FONT_BY_KEY.has(key) ? key : '';
+              });
+              writeFonts(nextFonts);
+              TYPED_ROLES.forEach((role) => setThemeFont(role, nextFonts[role]));
+              SIZE_ROLES.forEach((role) => {
+                const raw =
+                  recipe.sizes && Object.prototype.hasOwnProperty.call(recipe.sizes, role.id)
+                    ? recipe.sizes[role.id]
+                    : role.defaultValue;
+                let next = Math.round(Number(raw));
+                if (!Number.isFinite(next)) next = role.defaultValue;
+                next = Math.min(role.max, Math.max(role.min, next));
+                if (readSize(sizes, role.id) === next) return;
+                try {
+                  ctx.theme.setFontSize(role.id, next);
+                } catch (error) {
+                  console.warn('[dsh-font-studio] apply recipe font size failed', error);
+                }
+              });
+              setNotice('已套用「' + recipe.name + '」，可继续逐项微调');
             };
 
             const changeSize = (roleId, rawValue) => {
@@ -1679,6 +1931,7 @@
               } else if (event.key === 'End') {
                 nextIndex = options.length - 1;
               } else if (event.key === 'Tab') {
+                setTrialFont(null);
                 setPickerOpen(null);
                 return;
               }
@@ -1693,7 +1946,7 @@
               const currentLabel = selectLabel(role.id);
               const currentStack = selectLabelFont(role.id);
 
-              const renderOption = (key, value, label, style) =>
+              const renderOption = (key, value, label, style, font) =>
                 h(
                   'button',
                   {
@@ -1704,6 +1957,8 @@
                     'aria-selected': currentValue === value,
                     title: label,
                     style,
+                    onMouseEnter: font ? () => previewCandidate(role.id, font) : () => setTrialFont(null),
+                    onFocus: font ? () => previewCandidate(role.id, font) : () => setTrialFont(null),
                     onClick: () => chooseOption(role.id, value)
                   },
                   h('span', { className: 'dfs-option-name' }, label),
@@ -1800,7 +2055,8 @@
                         role: 'listbox',
                         'aria-label': role.name + '字体列表',
                         'data-dfs-picker': role.id,
-                        onKeyDown: handlePickerKeyDown
+                        onKeyDown: handlePickerKeyDown,
+                        onMouseLeave: () => setTrialFont(null)
                       },
                       h(
                         'div',
@@ -1830,7 +2086,7 @@
                           group.items.map((font) =>
                             renderOption(font.key, font.key, font.label, {
                               fontFamily: font.stack
-                            })
+                            }, font)
                           )
                         )
                       )
@@ -1860,12 +2116,49 @@
                 h(
                   'div',
                   {
-                    className: 'dfs-sample',
-                    style: sampleStyle(role.id, stacks, sizes),
+                    className:
+                      'dfs-sample' + (pickerIsOpen && trialFont ? ' is-trial' : ''),
+                    style: Object.assign(
+                      {},
+                      sampleStyle(role.id, stacks, sizes),
+                      pickerIsOpen && trialFont ? { fontFamily: trialFont.stack } : null
+                    ),
                     'aria-hidden': true
                   },
                   role.sample
                 )
+              );
+            });
+
+            const recipeCards = FONT_RECIPES.map((recipe) => {
+              const headingFont = FONT_BY_KEY.get(recipe.fonts.heading);
+              const proseFont = FONT_BY_KEY.get(recipe.fonts.prose);
+              return h(
+                'button',
+                {
+                  key: 'recipe-' + recipe.id,
+                  type: 'button',
+                  className: 'dfs-recipe',
+                  title: '套用「' + recipe.name + '」配方',
+                  'aria-label': '套用字风配方：' + recipe.name + '。' + recipe.desc,
+                  onClick: () => applyRecipe(recipe)
+                },
+                h('span', { className: 'dfs-recipe-name' }, recipe.name),
+                h(
+                  'span',
+                  { className: 'dfs-recipe-glyphs', 'aria-hidden': true },
+                  h(
+                    'span',
+                    { style: { fontFamily: headingFont ? headingFont.stack : undefined } },
+                    '字'
+                  ),
+                  h(
+                    'span',
+                    { style: { fontFamily: proseFont ? proseFont.stack : undefined } },
+                    '春风有信'
+                  )
+                ),
+                h('span', { className: 'dfs-recipe-desc' }, recipe.desc)
               );
             });
 
@@ -1922,20 +2215,37 @@
             });
 
             const textSize = readSize(sizes, 'text');
+            const terminalSize = readSize(sizes, 'terminal');
+            const previewStack = (role, fallback) =>
+              pickerOpen === role && trialFont ? trialFont.stack : fallback;
+            const trialBadge =
+              pickerOpen && trialFont
+                ? h('span', { className: 'dfs-specimen-trial' }, '试字 · ' + trialFont.label)
+                : null;
             const specimen = h(
               'div',
-              { className: 'dfs-specimen', 'aria-label': '实时预览' },
+              {
+                className: 'dfs-specimen',
+                'aria-label': '实时预览',
+                'data-trial': trialFont ? trialFont.key : undefined
+              },
               h(
                 'div',
                 { className: 'dfs-specimen-kicker' },
                 '实时预览',
-                h('span', { className: 'dfs-specimen-kicker-en' }, 'LIVE PREVIEW')
+                h('span', { className: 'dfs-specimen-kicker-en' }, 'LIVE PREVIEW'),
+                trialBadge
               ),
               h(
                 'div',
                 {
                   className: 'dfs-specimen-title',
-                  style: { fontFamily: stacks.heading || stacks.prose || DEFAULT_UI_FONT }
+                  style: {
+                    fontFamily: previewStack(
+                      'heading',
+                      stacks.heading || stacks.prose || DEFAULT_UI_FONT
+                    )
+                  }
                 },
                 '字，是思想的样子。'
               ),
@@ -1944,8 +2254,8 @@
                 {
                   className: 'dfs-specimen-line',
                   style: {
-                    fontFamily: stacks.prose || DEFAULT_UI_FONT,
-                    fontSize: Math.max(13, Math.min(16, textSize)) + 'px'
+                    fontFamily: previewStack('prose', stacks.prose || DEFAULT_UI_FONT),
+                    fontSize: Math.max(13, Math.min(18, textSize)) + 'px'
                   }
                 },
                 '风从海上来，带着潮汐的气息。让每一次阅读，都落在喜欢的笔画里。'
@@ -1954,9 +2264,48 @@
                 'div',
                 {
                   className: 'dfs-specimen-code',
-                  style: { fontFamily: stacks.code || DEFAULT_CODE_FONT }
+                  style: { fontFamily: previewStack('code', stacks.code || DEFAULT_CODE_FONT) }
                 },
                 'const type = "按你的心意";'
+              ),
+              h(
+                'div',
+                { className: 'dfs-specimen-meta' },
+                h(
+                  'span',
+                  { className: 'dfs-specimen-chip' },
+                  h('span', { className: 'dfs-specimen-chip-label' }, '界面'),
+                  h(
+                    'span',
+                    {
+                      style: {
+                        fontFamily: previewStack('ui', stacks.ui || DEFAULT_UI_FONT),
+                        fontSize: '13px',
+                        lineHeight: 1.6
+                      }
+                    },
+                    '新建对话 · 设置 · 模型切换'
+                  )
+                ),
+                h(
+                  'span',
+                  { className: 'dfs-specimen-chip' },
+                  h('span', { className: 'dfs-specimen-chip-label' }, '终端'),
+                  h(
+                    'span',
+                    {
+                      style: {
+                        fontFamily: previewStack(
+                          'terminal',
+                          stacks.terminal || DEFAULT_TERMINAL_FONT
+                        ),
+                        fontSize: Math.max(11, Math.min(16, terminalSize)) + 'px',
+                        lineHeight: 1.6
+                      }
+                    },
+                    '$ dsh --version'
+                  )
+                )
               )
             );
 
@@ -1983,10 +2332,23 @@
                     h('div', { className: 'dfs-eyebrow' }, 'FONT STUDIO'),
                     h(
                       'h2',
-                      { id: 'dsh-font-studio-title', className: 'dfs-title' },
+                      {
+                        id: 'dsh-font-studio-title',
+                        className: 'dfs-title',
+                        style: {
+                          fontFamily: previewStack(
+                            'heading',
+                            stacks.heading || stacks.prose || DEFAULT_UI_FONT
+                          )
+                        }
+                      },
                       '字体工坊'
                     ),
-                    h('p', { className: 'dfs-sub' }, '把喜欢的字，摆进每一次对话。')
+                    h(
+                      'p',
+                      { className: 'dfs-sub' },
+                      '选字体、试字、套用字风配方——把喜欢的字，摆进每一次对话。'
+                    )
                   ),
                   h(
                     'button',
@@ -2017,6 +2379,17 @@
                   'div',
                   { className: 'dfs-body' },
                   specimen,
+                  h(
+                    'div',
+                    { className: 'dfs-section-label' },
+                    h('span', null, '字风配方'),
+                    h(
+                      'span',
+                      { className: 'dfs-section-hint' },
+                      '一键换整套字风，之后仍可逐项微调'
+                    )
+                  ),
+                  h('div', { className: 'dfs-recipes' }, recipeCards),
                   h('div', { className: 'dfs-section-label' }, h('span', null, '字体')),
                   h('div', { className: 'dfs-roles' }, roleRows),
                   h('div', { className: 'dfs-section-label' }, h('span', null, '字号')),

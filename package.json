@@ -1,7 +1,7 @@
 {
   "name": "dsh-font-studio",
-  "version": "1.2.0",
-  "description": "DeepSeek Harness 字体工坊：实时调整界面、正文、标题、代码与终端字体及字号。由 DeepSeek 协助编写和上传，欢迎反馈与纠正；界面配色随当前主题变化。",
+  "version": "1.3.0",
+  "description": "DeepSeek Harness 字体工坊：调整界面、正文、标题、代码与终端字体及字号，提供四套字风配方、候选字体自渲染与试字预览；暖朱砂印章风格，配色跟随当前主题。",
   "license": "MIT",
   "author": "East-Lingyi",
   "repository": {
@@ -20,6 +20,8 @@
     "font",
     "font-family",
     "font-size",
+    "font-presets",
+    "typography",
     "theme",
     "ui"
   ],
@@ -35,6 +37,8 @@
     "client.js",
     "cordis.patch.yml",
     "icon.svg",
+    "screenshots.json",
+    "assets",
     "LICENSE",
     "locale",
     "docs",
