@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 36 36" fill="none">
+  <defs>
+    <linearGradient id="dfs-ink" x1="8" y1="9" x2="17" y2="27" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#7CAEFF"/>
+      <stop offset="1" stop-color="#5486F4"/>
+    </linearGradient>
+  </defs>
+  <path d="M8.25 27 12.725 9.5 17.2 27" stroke="url(#dfs-ink)" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M9.66 21.5H15.79" stroke="url(#dfs-ink)" stroke-width="2.3" stroke-linecap="round"/>
+  <circle cx="23.85" cy="22.95" r="4.15" stroke="#F2B65C" stroke-width="2.2"/>
+  <path d="M28 18.8V27" stroke="#F2B65C" stroke-width="2.2" stroke-linecap="round"/>
+</svg>

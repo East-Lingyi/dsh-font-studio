@@ -1,0 +1,53 @@
+{
+  "name": "dsh-font-studio",
+  "version": "1.2.0",
+  "description": "DeepSeek Harness 字体工坊：实时调整界面、正文、标题、代码与终端字体及字号。",
+  "license": "MIT",
+  "author": "East-Lingyi",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/East-Lingyi/dsh-font-studio.git"
+  },
+  "homepage": "https://github.com/East-Lingyi/dsh-font-studio#readme",
+  "bugs": {
+    "url": "https://github.com/East-Lingyi/dsh-font-studio/issues"
+  },
+  "keywords": [
+    "deepseek",
+    "deepseek-harness",
+    "dsh",
+    "dsh-plugin",
+    "font",
+    "font-family",
+    "font-size",
+    "theme",
+    "ui"
+  ],
+  "type": "module",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./icon": "./icon.svg",
+    "./locale/*.json": "./locale/*.json"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "icon.svg",
+    "LICENSE",
+    "locale",
+    "docs",
+    "README.md"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": []
+    }
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Font Studio",
+    "description": "Open Font Studio from its entry in the left navigation bar of the DSH web GUI to set separate fonts for the interface, body, headings, code and terminal, tune body, code and terminal text sizes, and apply changes instantly with automatic saving.",
+    "detail": "docs/DETAIL.md"
+  }
+}
